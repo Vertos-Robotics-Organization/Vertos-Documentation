@@ -17,3 +17,7 @@
   * [Java Example](cansense/quickstart/java-example.md)
 * [Configuring CAN IDs](cansense/configuring-can-ids.md)
 * [Magnet Specifications](cansense/magnet-specifications.md)
+
+## Multi Turn Encoder
+
+* [Multi Turn Encoder](multi-turn-encoder/README.md)
