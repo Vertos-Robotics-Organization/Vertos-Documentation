@@ -1,4 +1,4 @@
-# Multi Turn Encoder
+# Java Quick Start
 
 The Vertos Multi Turn Encoder is an absolute magnetic encoder on CAN FD. It reports the shaft position over any number of turns, at 2,097,152 counts (21 bits) per rotation. It also reports velocity, the raw single-turn angle, and a set of faults. With a battery fitted, it keeps counting turns while the robot is off.
 

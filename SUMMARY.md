@@ -20,4 +20,4 @@
 
 ## Multi Turn Encoder
 
-* [Multi Turn Encoder](multi-turn-encoder/README.md)
+* [Java Quick Start](multi-turn-encoder/README.md)
