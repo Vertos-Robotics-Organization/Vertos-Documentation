@@ -2,27 +2,19 @@
 
 All getters are on `VertosEncoder`.
 
-* **Units:** plain getters use rotations and rotations per second. Each also has a `...Radians()` and a `...Degrees()` form, for example `getAbsolutePositionDegrees()`.
+* **Units:** every position and velocity getter comes in rotations, radians and degrees, and the unit is in the method name, for example `getAbsolutePositionRotations()`, `getAbsolutePositionRadians()` and `getAbsolutePositionDegrees()`.
 * **Last good value:** each getter returns the last good value. A disconnected encoder, or one reporting an invalid position, leaves the previous value in place. Before the first value arrives, getters return `NaN`.
 * **Is it current?** Use `isConnected()` and `isPositionValid()` to check whether a value is current.
 
-## Position and angle
+## Position and velocity
 
-| Method | Returns |
-| --- | --- |
-| `getAbsolutePosition()` | Multi-turn position in rotations, relative to the saved zero. Within −0.5 to 0.5 at power-up, then continuous over any number of turns. |
-| `getAbsolutePositionRadians()`, `getAbsolutePositionDegrees()` | The same in radians or degrees. |
-| `getAngle()` | Single-turn angle in rotations, 0 up to (but not including) 1. Zero offset and direction applied, so it reads 0 at the saved zero. |
-| `getAngleRadians()`, `getAngleDegrees()` | The same, 0 to 2π or 0 to 360. |
-| `getRawAngle()` | Raw sensor angle in rotations (0 to 1), before the zero offset and direction. `NaN` if unavailable. |
-| `getRawAngleRadians()`, `getRawAngleDegrees()` | The same in radians or degrees. |
+| Value | Rotations | Radians | Degrees |
+| --- | --- | --- | --- |
+| **Absolute position:** multi-turn, relative to the saved zero. Within ±0.5 rotation at power-up, then continuous over any number of turns. | `getAbsolutePositionRotations()` | `getAbsolutePositionRadians()` | `getAbsolutePositionDegrees()` |
+| **Single-turn angle:** the position within one turn, 0 up to (but not including) one full turn. Zero offset and direction applied, so it reads 0 at the saved zero. | `getSingleTurnRotations()` (0 to 1) | `getSingleTurnRadians()` (0 to 2π) | `getSingleTurnDegrees()` (0 to 360) |
+| **Velocity** | `getVelocityRotationsPerSecond()` | `getVelocityRadiansPerSecond()` | `getVelocityDegreesPerSecond()` |
 
-## Velocity
-
-| Method | Returns |
-| --- | --- |
-| `getVelocity()` | Velocity in rotations per second. |
-| `getVelocityRadiansPerSecond()`, `getVelocityDegreesPerSecond()` | The same in radians or degrees per second. |
+One rotation is 2π radians or 360 degrees; all three forms read the same value, so pick the unit your code uses.
 
 ## Connection and validity
 
@@ -52,7 +44,7 @@ All getters are on `VertosEncoder`.
 
 | Method | Returns |
 | --- | --- |
-| `getTelemetry()` | `Optional` with the newest telemetry frame exactly as sent: flags, fault words, position and velocity in counts, and the raw angle. |
+| `getTelemetry()` | `Optional` with the newest telemetry frame exactly as sent: flags, fault words, and position and velocity in counts. |
 | `getConfig()` | `Optional` with the encoder's CAN ID, zero offset, direction and firmware version (`firmwareVersion()`). Arrives after `requestConfig()` and after every settings change. |
 | `getDeviceId()` | The CAN ID this object talks to. |
 | `getSource()` | Which CAN bus or interface it uses, for example `CAN bus 0`. |

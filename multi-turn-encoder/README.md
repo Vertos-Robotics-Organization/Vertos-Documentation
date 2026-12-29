@@ -33,7 +33,7 @@ https://vertos-robotics-organization.github.io/Vertos-Maven/VertosEncoder.json
 
 ## 2. Quick start: reading the position in Elastic
 
-This example reads the encoder's multi-turn position with `getAbsolutePosition()` and shows it in Elastic.
+This example reads the encoder's multi-turn position with `getAbsolutePositionRotations()` and shows it in Elastic.
 
 **Before you start**
 
@@ -56,7 +56,7 @@ public class Robot extends TimedRobot {
   @Override
   public void robotPeriodic() {
     // Multi-turn position in rotations, relative to the saved zero.
-    Telemetry.log("Encoder/Position (rot)", encoder.getAbsolutePosition());
+    Telemetry.log("Encoder/Position (rot)", encoder.getAbsolutePositionRotations());
   }
 }
 ```
@@ -65,7 +65,7 @@ public class Robot extends TimedRobot {
 
 1. **Import the library.** `import com.vertos.encoder.VertosEncoder;`
 2. **Create the encoder.** `new VertosEncoder(0)` opens the encoder with CAN ID 0 on CAN bus 0. Make one `VertosEncoder` per encoder, once, as a field. Don't create it inside a periodic method.
-3. **Read the position.** `encoder.getAbsolutePosition()` returns the position in rotations: within −0.5 to 0.5 at power-up, then continuous over any number of turns. No update call is needed, because the getters read new CAN frames themselves. The encoder sends a new position every 10 ms.
+3. **Read the position.** `encoder.getAbsolutePositionRotations()` returns the position in rotations: within −0.5 to 0.5 at power-up, then continuous over any number of turns. No update call is needed, because the getters read new CAN frames themselves. The encoder sends a new position every 10 ms.
 4. **Publish it.** `Telemetry.log(...)` publishes the value to NetworkTables under `/Telemetry/Encoder/Position (rot)`.
 
 {% hint style="info" %}
