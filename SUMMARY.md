@@ -21,3 +21,5 @@
 ## Multi Turn Encoder
 
 * [Java Quick Start](multi-turn-encoder/README.md)
+* [Getter Reference](multi-turn-encoder/getters.md)
+* [Faults and LED Colors](multi-turn-encoder/faults.md)
