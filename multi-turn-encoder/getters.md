@@ -41,7 +41,7 @@ All getters are on `VertosEncoder`.
 | Method | Returns |
 | --- | --- |
 | `getTelemetry()` | `Optional` with the newest telemetry frame exactly as sent: flags, fault words, and position and velocity in counts. |
-| `getConfig()` | `Optional` with the encoder's CAN ID, zero offset, direction and firmware version (`firmwareVersion()`). Arrives after `requestConfig()` and after every settings change. |
+| `getConfig()` | `Optional` with the encoder's CAN ID, zero offset and firmware version (`firmwareVersion()`). Arrives after `requestConfig()` and after every settings change. |
 | `getDeviceId()` | The CAN ID this object talks to. |
 | `getSource()` | Which CAN bus or interface it uses, for example `CAN bus 0`. |
 | `getCanErrorCount()` | CAN errors seen by the library: failed reads or writes, refused commands. |
@@ -56,7 +56,7 @@ Commands never block. Each one returns a `Request`, which completes when the enc
 | `clearStickyFaults()` | Accepts the current position, then clears the sticky faults. |
 | `zeroHere()` | Makes the current position 0 and saves it. Whole turns are dropped too. |
 | `setZeroOffset(rotations)` | Saves a zero offset. Only the part within one turn matters. A new offset drops the whole turns: the position starts over within ±0.5 rotation of the new zero. Sending the offset already in use keeps them. |
-| `setInverted(inverted)` | Saves the counting direction. |
+| `setInverted(inverted)` | Reverses the direction of position, single-turn angle and velocity, in robot code only. Nothing is sent to the encoder or saved in it, so call it every time the robot code starts. It takes effect at once, doesn't move the zero point, and returns nothing. |
 | `setCanId(newId)` | Changes the encoder's CAN ID (0 to 63). The library follows it to the new ID. |
 | `identify()` | Blinks the encoder's LED blue, to find it on the robot. |
 | `requestConfig()` | Asks for the configuration and firmware version; `getConfig()` then has it. |
