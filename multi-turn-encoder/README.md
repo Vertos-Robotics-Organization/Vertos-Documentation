@@ -93,19 +93,3 @@ WPILib 2027 replaced `SmartDashboard` with `Telemetry.log`, which publishes unde
 5. **Turn the shaft.** The value counts up in one direction and down in the other, by 1.0 per full turn, and keeps counting past one turn.
 
 **Result:** Elastic shows a live widget **Position (rot)** that follows the shaft, by 1.0 per turn.
-
-### Keeping the position
-
-**The position survives a loss of the external power source.** With the backup battery fitted, the encoder keeps counting turns while the external power source is off. For example, if it reads 12.3 rotations, loses external power and is turned 2 more rotations, it reads 14.3 when power returns.
-
-* **Reset:** after a reset (a crash, a brownout or a firmware update) the position carries on too, from the copy in the encoder's memory.
-* **Complete power loss:** with no external power source and no battery, the memory is lost. The position then starts over between −0.5 and 0.5 rotations from the zero. The same happens on a new encoder and after a factory reset.
-* `zeroHere()` makes the position 0.
-
-{% hint style="warning" %}
-Keep the backup battery fitted and charged: it is what keeps the whole-turn count while the external power source is off. If the encoder may have lost all power, check the position before you rely on it, for example by homing. A mechanism that uses less than one turn can read `getSingleTurnRotations()` instead, which is right at every power-up.
-{% endhint %}
-
-{% hint style="info" %}
-**Position lost** is set every time the encoder restarts (a reset or a complete power loss), not when it only switches to battery mode. The position is still published and still follows the shaft. The fault means the encoder can't vouch for the whole-turn count. See [Faults and LED colors](faults.md).
-{% endhint %}
