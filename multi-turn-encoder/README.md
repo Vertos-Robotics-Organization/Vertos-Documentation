@@ -21,13 +21,23 @@ The vendor dependency targets **WPILib 2027** (2027.0.0-alpha-8, installed by th
 
 **2. Open the Vendor Libraries manager.** Press **Ctrl+Shift+P**, then search for and select **WPILib: Manage Vendor Libraries**.
 
-**3. Install from the online link.** Select **Install new library (online)**, paste this URL and press **Enter**:
+<figure><img src="../.gitbook/assets/manage-vendor-libraries.png" alt="The VS Code command palette with WPILib: Manage Vendor Libraries highlighted"><figcaption><p>Select <strong>WPILib: Manage Vendor Libraries</strong>.</p></figcaption></figure>
+
+**3. Install from the online link.** In the menu that opens, select **Install new libraries (online)**.
+
+<figure><img src="../.gitbook/assets/install-new-libraries-online.png" alt="The Vendor Libraries menu with Install new libraries (online) at the bottom"><figcaption><p>Select <strong>Install new libraries (online)</strong>.</p></figcaption></figure>
+
+Then paste this URL into the box and press **Enter**:
 
 ```
 https://vertos-robotics-organization.github.io/Vertos-Maven/VertosEncoder.json
 ```
 
+<figure><img src="../.gitbook/assets/paste-vendordep-url.png" alt="The vendor file URL box with the VertosEncoder.json URL pasted in"><figcaption><p>Paste the URL, then press <strong>Enter</strong>.</p></figcaption></figure>
+
 **4. Check the installation.** Your project's `vendordeps` folder now has `VertosEncoder.json`. The next build downloads the library.
+
+<figure><img src="../.gitbook/assets/vendordeps-folder.png" alt="The project's vendordeps folder in VS Code, containing VertosEncoder.json"><figcaption><p><code>VertosEncoder.json</code> in the <code>vendordeps</code> folder.</p></figcaption></figure>
 
 **Updating later:** run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 
