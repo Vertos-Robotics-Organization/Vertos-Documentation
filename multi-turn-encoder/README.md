@@ -1,6 +1,6 @@
 # Java Quick Start
 
-The Vertos Multi Turn Encoder is an absolute magnetic encoder on CAN FD. It reports the shaft position over any number of turns, at 2,097,152 counts (21 bits) per rotation. It also reports velocity, the raw single-turn angle, and a set of faults. With a battery fitted, it keeps counting turns while the robot is off.
+The Vertos Multi Turn Encoder is an absolute magnetic encoder on CAN FD. It reports the shaft position over any number of turns, at 2,097,152 counts (21 bits) per rotation. It also reports velocity, the raw single-turn angle, and a set of faults.
 
 This page covers:
 
@@ -96,10 +96,10 @@ WPILib 2027 replaced `SmartDashboard` with `Telemetry.log`, which publishes unde
 
 ### Keeping the position
 
-**The position survives a loss of external +5 V.** With the backup battery fitted, the encoder switches to battery mode when +5 V goes away: the battery keeps its memory powered and it keeps counting turns, even while the shaft moves. When +5 V returns, the position carries on where it should be, whole turns included. For example, an encoder at 12.3 rotations that loses +5 V and is turned 2 rotations reads 14.3 rotations when +5 V returns.
+**The position survives a loss of the external power source.** With the backup battery fitted, the encoder keeps counting turns while the external power source is off. For example, if it reads 12.3 rotations, loses external power and is turned 2 more rotations, it reads 14.3 when power returns.
 
 * **Reset:** after a reset (a crash, a brownout or a firmware update) the position carries on too, from the copy in the encoder's memory.
-* **Complete power loss:** with no +5 V and no battery, the memory is lost. The position then starts over between −0.5 and 0.5 rotations from the zero. The same happens on a new encoder and after a factory reset. The position is never stored in flash.
+* **Complete power loss:** with no +5 V and no battery, the memory is lost. The position then starts over between −0.5 and 0.5 rotations from the zero. The same happens on a new encoder and after a factory reset.
 * `zeroHere()` makes the position 0.
 
 {% hint style="warning" %}

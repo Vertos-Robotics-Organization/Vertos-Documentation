@@ -4,7 +4,7 @@ All getters are on `VertosEncoder`.
 
 * **Units:** every position and velocity getter comes in rotations, radians and degrees, and the unit is in the method name, for example `getAbsolutePositionRotations()`, `getAbsolutePositionRadians()` and `getAbsolutePositionDegrees()`.
 * **Last good value:** each getter returns the last good value. A disconnected encoder, or one reporting an invalid position, leaves the previous value in place. Before the first value arrives, getters return `NaN`.
-* **Is it current?** Use `isConnected()` and `isPositionValid()` to check whether a value is current.
+* **Is it online?** Use `isConnected()`.
 
 ## Position and velocity
 
@@ -14,15 +14,11 @@ All getters are on `VertosEncoder`.
 | **Single-turn angle:** the position within one turn, 0 up to (but not including) one full turn. Zero offset and direction applied, so it reads 0 at the saved zero. | `getSingleTurnRotations()` (0 to 1) | `getSingleTurnRadians()` (0 to 2π) | `getSingleTurnDegrees()` (0 to 360) |
 | **Velocity** | `getVelocityRotationsPerSecond()` | `getVelocityRadiansPerSecond()` | `getVelocityDegreesPerSecond()` |
 
-One rotation is 2π radians or 360 degrees; all three forms read the same value, so pick the unit your code uses.
-
 ## Connection and validity
 
 | Method | Returns |
 | --- | --- |
 | `isConnected()` | `true` if telemetry arrived within the last 100 ms. |
-| `isPositionValid()` | `true` if the newest telemetry is current and carries a valid position. |
-| `isVelocityValid()` | `true` if the newest telemetry is current and carries a valid velocity. |
 | `hasLostConnection()` | `true` if the encoder was connected and then went silent at some point. Stays set until `clearStickyFaults()`. |
 | `getDropoutCount()` | How many times the connection was lost since the robot program started. |
 
@@ -58,7 +54,6 @@ Commands never block. Each one returns a `Request`, which completes when the enc
 | Method | Does |
 | --- | --- |
 | `clearStickyFaults()` | Accepts the current position, then clears the sticky faults. This clears **Position lost** too, when the encoder allows it. |
-| `acceptReference()` | Accepts the current position only (clears **Position lost**). |
 | `zeroHere()` | Makes the current position 0 and saves it. Whole turns are dropped too. |
 | `setZeroOffset(rotations)` | Saves a zero offset. Only the part within one turn matters. A new offset drops the whole turns: the position starts over within ±0.5 rotation of the new zero. Sending the offset already in use keeps them. |
 | `setInverted(inverted)` | Saves the counting direction. |
