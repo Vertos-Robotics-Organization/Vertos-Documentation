@@ -52,6 +52,26 @@ This example reads the encoder's multi-turn position with `getAbsolutePositionRo
 * The encoder is wired to the robot's CAN bus (the SystemCore's CAN bus 0) and powered.
 * You know its CAN ID. New encoders ship with ID **0**. Use the Vertos Encoder Tool to change it if two encoders share a bus.
 
+### Set the CAN bus to CAN FD
+
+The encoder uses CAN FD, but the SystemCore starts every CAN bus in classic CAN. Set the bus your encoder is on to `CANBusMode.FD_5M` in the `Robot` constructor. This example uses **CAN S0** (CAN bus 0):
+
+```java
+RobotController.setCANBusMode(CANPort.CAN_S0, CANBusMode.FD_5M);
+```
+
+{% hint style="info" %}
+**Is your encoder on a different CAN bus?** `new VertosEncoder(0)` always uses CAN S0. For another bus, use the constructor that also takes the bus number (0 to 4, for CAN S0 to CAN S4), and set the mode of that same bus. For example, for an encoder with CAN ID 0 on **CAN S1**:
+
+```java
+// As a field: CAN ID 0, CAN bus 1
+private final VertosEncoder encoder = new VertosEncoder(0, 1);
+
+// In the Robot constructor: the same bus
+RobotController.setCANBusMode(CANPort.CAN_S1, CANBusMode.FD_5M);
+```
+{% endhint %}
+
 ### Robot.java
 
 ```java
