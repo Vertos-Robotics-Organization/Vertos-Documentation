@@ -14,7 +14,7 @@ For the other getters and commands, see [Getter Reference](getters.md). For what
 The Java and C++ libraries are published on GitHub, in the [Vertos-Maven repository](https://github.com/Vertos-Robotics-Organization/Vertos-Maven).
 
 {% hint style="warning" %}
-The vendor dependency targets **WPILib 2027** (2027.0.0-alpha-8, installed by the WPILib 2027 alpha 7 installer). Your robot project must use the same WPILib release, so its `build.gradle` needs `id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"`.
+The vendor dependency targets **WPILib 2027 beta 1**. Your robot project must use the same WPILib release, so its `build.gradle` needs `id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"`.
 {% endhint %}
 
 **1. Open your robot project in WPILib VS Code.**
@@ -59,11 +59,19 @@ package first.robot;
 
 import com.vertos.encoder.VertosEncoder;
 import org.wpilib.framework.TimedRobot;
+import org.wpilib.hardware.bus.CANBusMode;
+import org.wpilib.hardware.bus.CANPort;
+import org.wpilib.system.RobotController;
 import org.wpilib.telemetry.Telemetry;
 
 public class Robot extends TimedRobot {
   // CAN ID 0 is the factory default. Change it to match your encoder.
   private final VertosEncoder encoder = new VertosEncoder(0);
+
+  public Robot() {
+    // Required: the encoder uses CAN FD, and the SystemCore starts every bus in classic CAN.
+    RobotController.setCANBusMode(CANPort.CAN_S0, CANBusMode.FD_5M);
+  }
 
   @Override
   public void robotPeriodic() {
@@ -77,8 +85,15 @@ public class Robot extends TimedRobot {
 
 1. **Import the library.** `import com.vertos.encoder.VertosEncoder;`
 2. **Create the encoder.** `new VertosEncoder(0)` opens the encoder with CAN ID 0 on CAN bus 0. Make one `VertosEncoder` per encoder, once, as a field. Don't create it inside a periodic method.
-3. **Read the position.** `encoder.getAbsolutePositionRotations()` returns the position in rotations, continuous over any number of turns. **Losing the external power source doesn't lose it:** with the backup battery fitted, the encoder switches to battery mode and keeps counting turns. No update call is needed, because the getters read new CAN frames themselves. The encoder sends a new position every 10 ms.
-4. **Publish it.** `Telemetry.log(...)` publishes the value to NetworkTables under `/Telemetry/Encoder/Position (rot)`.
+3. **Set the CAN bus to CAN FD.** `RobotController.setCANBusMode(CANPort.CAN_S0, CANBusMode.FD_5M);` switches CAN bus 0 to CAN FD with 5 Mbit/s data. Call it once, in the `Robot` constructor, before anything on that bus is used.
+4. **Read the position.** `encoder.getAbsolutePositionRotations()` returns the position in rotations, continuous over any number of turns. **Losing the external power source doesn't lose it:** with the backup battery fitted, the encoder switches to battery mode and keeps counting turns. No update call is needed, because the getters read new CAN frames themselves. The encoder sends a new position every 10 ms.
+5. **Publish it.** `Telemetry.log(...)` publishes the value to NetworkTables under `/Telemetry/Encoder/Position (rot)`.
+
+{% hint style="warning" %}
+**The robot code must set the CAN bus mode every time it starts.** The SystemCore goes back to classic CAN at every boot, and the encoder can't be heard in that mode. If the encoder is not found and the mode is wrong, the library puts a warning on the Driver Station.
+
+The mode applies to the whole bus and interrupts every device on it while it changes, so set it only at startup.
+{% endhint %}
 
 {% hint style="info" %}
 WPILib 2027 replaced `SmartDashboard` with `Telemetry.log`, which publishes under `/Telemetry` instead of `/SmartDashboard`.

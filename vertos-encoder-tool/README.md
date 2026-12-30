@@ -29,7 +29,7 @@ Windows may warn that the app is from an unknown publisher. Click **More info**,
 * **Your robot's SystemCore.** The encoders stay wired to the robot, and your computer reaches the SystemCore over the robot network or USB.
 
 {% hint style="warning" %}
-The encoders use **CAN FD** (1 Mbit/s arbitration, 8 Mbit/s data). Classic CAN adapters can't talk to them. On Windows, CANable and candleLight adapters don't work either, so use the SystemCore.
+The encoders use **CAN FD** (1 Mbit/s arbitration, 5 Mbit/s data). Classic CAN adapters can't talk to them. On Windows, CANable and candleLight adapters don't work either, so use the SystemCore.
 {% endhint %}
 
 * **Power and termination.** The encoders need +5 V. A CAN bus needs a 120 Ω terminator at each end. On a robot the bus is already terminated.
