@@ -45,7 +45,7 @@ All getters are on `VertosEncoder`.
 | `getDeviceId()` | The CAN ID this object talks to. |
 | `getSource()` | Which CAN bus or interface it uses, for example `CAN bus 0`. |
 | `getCanErrorCount()` | CAN errors seen by the library: failed reads or writes, refused commands. |
-| `getLastCanError()` | The most recent CAN error as text. Empty if there has been none. |
+| `getLastCanError()` | The most recent CAN error seen by the robot's driver (a failed read or write, or a refused command), as text. Empty if there has been none. Errors detected by the encoder itself are reported as faults. |
 
 ## Commands
 
@@ -53,7 +53,7 @@ Commands never block. Each one returns a `Request`, which completes when the enc
 
 | Method | Does |
 | --- | --- |
-| `clearStickyFaults()` | Accepts the current position, then clears the sticky faults. This clears **Position lost** too, when the encoder allows it. |
+| `clearStickyFaults()` | Accepts the current position, then clears the sticky faults. |
 | `zeroHere()` | Makes the current position 0 and saves it. Whole turns are dropped too. |
 | `setZeroOffset(rotations)` | Saves a zero offset. Only the part within one turn matters. A new offset drops the whole turns: the position starts over within ±0.5 rotation of the new zero. Sending the offset already in use keeps them. |
 | `setInverted(inverted)` | Saves the counting direction. |
