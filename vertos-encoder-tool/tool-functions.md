@@ -6,6 +6,8 @@ This page describes each part of the window, from top left to bottom right.
 
 ## CAN adapter
 
+<figure><img src="../.gitbook/assets/tool-connect.png" alt="The CAN adapter bar with numbered arrows to its controls"><figcaption><p><strong>1</strong> Adapter, <strong>2</strong> Team number or address, <strong>3</strong> CAN bus, <strong>4</strong> Connect / Disconnect.</p></figcaption></figure>
+
 | Control | What it does |
 | --- | --- |
 | **Adapter** | How the tool reaches the bus: **Systemcore (robot controller)**, **PEAK PCAN-USB FD** or **SocketCAN (Linux)**. |
@@ -14,6 +16,8 @@ This page describes each part of the window, from top left to bottom right.
 | **Connect** / **Disconnect** | Opens or closes the connection to the bus. |
 
 ## Encoders on the bus
+
+<figure><img src="../.gitbook/assets/tool-find-encoders.png" alt="The encoder list with arrows to Find encoders and an encoder's row"><figcaption><p><strong>1</strong> Find encoders, <strong>2</strong> an encoder: click it to open it.</p></figcaption></figure>
 
 A list of every encoder that answered the last search, with its **ID**, **Serial (UID)** and **Status**. The serial number is unique to each encoder and never changes.
 
@@ -26,6 +30,10 @@ A list of every encoder that answered the last search, with its **ID**, **Serial
 
 What the open encoder is reporting right now.
 
+<figure><img src="../.gitbook/assets/tool-handshake.png" alt="The Handshake line and settings line with arrows"><figcaption><p><strong>1</strong> Handshake and firmware version, <strong>2</strong> the settings line.</p></figcaption></figure>
+
+<figure><img src="../.gitbook/assets/tool-live-data.png" alt="The absolute position, velocity and Connected readings"><figcaption><p>Absolute position, velocity and the <strong>Connected</strong> light.</p></figcaption></figure>
+
 | Item | What it shows |
 | --- | --- |
 | **Handshake** | Green when the encoder answered the tool's request for its settings. Shows its firmware version. |
@@ -35,6 +43,8 @@ What the open encoder is reporting right now.
 | **Connected** | Green while the encoder's data is arriving. **updated … ms ago** shows the age of the newest data. |
 
 ## Faults
+
+<figure><img src="../.gitbook/assets/tool-faults.png" alt="The Faults area with an arrow to the Clear sticky faults button"><figcaption><p>The two dots before each fault name, and <strong>1</strong> Clear sticky faults.</p></figcaption></figure>
 
 Each fault has two dots:
 
@@ -53,6 +63,8 @@ Hover over a fault's name for what it means. See [Faults and LED Colors](../mult
 
 ## CAN ID
 
+<figure><img src="../.gitbook/assets/tool-can-id.png" alt="The CAN ID box with arrows to Blink LED, the New ID box and Change ID"><figcaption><p><strong>1</strong> Blink LED, <strong>2</strong> New ID, <strong>3</strong> Change ID.</p></figcaption></figure>
+
 | Control | What it does |
 | --- | --- |
 | **Current ID** | The open encoder's ID. |
@@ -60,6 +72,8 @@ Hover over a fault's name for what it means. See [Faults and LED Colors](../mult
 | **New ID** / **Change ID** | Gives the encoder a new ID, saved in its flash memory. See [Setting the CAN ID](setting-the-can-id.md). |
 
 ## Zero position
+
+<figure><img src="../.gitbook/assets/tool-zero-here.png" alt="The Zero position box with an arrow to the Zero here button"><figcaption><p><strong>1</strong> Zero here.</p></figcaption></figure>
 
 | Control | What it does |
 | --- | --- |
@@ -74,6 +88,8 @@ Robot code that sets the zero itself (`zeroHere()` or `setZeroOffset()`) replace
 ## Status bar
 
 The bottom of the window shows the result of the last action on the left, and the bus traffic on the right.
+
+<figure><img src="../.gitbook/assets/tool-status-bar.png" alt="The status bar with arrows to the last action's result on the left and the bus traffic on the right"><figcaption><p><strong>1</strong> The result of the last action, <strong>2</strong> the bus traffic.</p></figcaption></figure>
 
 | Message | What to do |
 | --- | --- |

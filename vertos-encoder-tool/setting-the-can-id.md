@@ -10,6 +10,8 @@ Every encoder on a CAN bus needs its own ID, from **0 to 63**. New encoders ship
 
 **3. Click Change ID, then Yes.** Keep the shaft still while the encoder saves.
 
+<figure><img src="../.gitbook/assets/tool-change-id.png" alt="The CAN ID box with arrows to the New ID box and the Change ID button"><figcaption><p><strong>1</strong> Type the new ID here. <strong>2</strong> Then click <strong>Change ID</strong>.</p></figcaption></figure>
+
 The tool then opens the encoder at its new ID, and the list shows the new ID.
 
 {% hint style="warning" %}
