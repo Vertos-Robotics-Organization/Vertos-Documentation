@@ -10,9 +10,8 @@ This page describes each part of the window, from top left to bottom right.
 
 | Control | What it does |
 | --- | --- |
-| **Adapter** | How the tool reaches the bus: **Systemcore (robot controller)**, **PEAK PCAN-USB FD** or **SocketCAN (Linux)**. |
-| **Team number or address** / **CAN bus** | For the SystemCore: which robot, and which of its CAN ports (**CAN S0** to **CAN S4**). |
-| **Channel** | For the PEAK and Linux adapters: which adapter or interface. |
+| **Adapter** | How the tool reaches the bus. Pick **Systemcore (robot controller)**. |
+| **Team number or address** / **CAN bus** | Which robot, and which of the SystemCore's CAN ports (**CAN S0** to **CAN S4**). |
 | **Connect** / **Disconnect** | Opens or closes the connection to the bus. |
 
 ## Encoders on the bus
@@ -95,6 +94,5 @@ The bottom of the window shows the result of the last action on the left, and th
 | --- | --- |
 | **No CAN traffic** | Power the encoder, and check the wiring and termination. |
 | **Error frames** in the traffic | Usually missing termination, or a device on the bus at a different bit rate. |
-| **Could not open the … adapter** | Install the adapter's driver, plug it in, check the channel, and close other programs that use it. |
 | **Could not connect to the Systemcore** | Check the team number or address, that your computer is on the robot network, and that key login is set up. |
 | **OK (no reply)** in the list | The encoder's data arrives, but its search reply was lost. Click **Find encoders** again. |

@@ -2,8 +2,6 @@
 
 ## 1. One-time setup for the SystemCore
 
-Skip this step if you use a PEAK or Linux adapter.
-
 The tool logs in to the SystemCore over SSH and relays CAN frames through it. Nothing is installed on the SystemCore, and a robot program can keep running on the same bus. The tool can't type a password, so set up key login once:
 
 **1. Make a key.** In a Windows command prompt, run the command below and press **Enter** at each question:
@@ -28,13 +26,11 @@ A VPN can block the robot network. Disconnect it, or allow local network traffic
 
 **1. Start the tool.** Double-click `Vertos-Encoder-Tool.exe`.
 
-**2. Choose the adapter.** In the **CAN adapter** box, pick the **Adapter**:
+**2. Fill in the CAN adapter box.**
 
-| Adapter | Fill in |
-| --- | --- |
-| **Systemcore (robot controller)** | **Team number or address:** your team number (1234 connects to `10.12.34.2`), `robot.local`, or `172.26.0.1` over USB. **CAN bus:** the port your encoders are wired to, **CAN S0** to **CAN S4**. |
-| **PEAK PCAN-USB FD** | **Channel:** `PCAN_USBBUS1` for the first adapter. |
-| **SocketCAN (Linux)** | **Channel:** the interface name, for example `can0`. |
+* **Adapter:** pick **Systemcore (robot controller)**.
+* **Team number or address:** your team number (1234 connects to `10.12.34.2`), `robot.local`, or `172.26.0.1` over USB.
+* **CAN bus:** the port your encoders are wired to, **CAN S0** to **CAN S4**.
 
 <figure><img src="../.gitbook/assets/tool-connect.png" alt="The CAN adapter bar with arrows to the Adapter list, the Team number or address box, the CAN bus list and the Connect button"><figcaption><p><strong>1</strong> Adapter, <strong>2</strong> Team number or address, <strong>3</strong> CAN bus, <strong>4</strong> Connect (it reads <strong>Disconnect</strong> once connected).</p></figcaption></figure>
 
