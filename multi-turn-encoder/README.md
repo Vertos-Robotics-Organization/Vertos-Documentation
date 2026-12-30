@@ -65,7 +65,7 @@ public class Robot extends TimedRobot {
 
 1. **Import the library.** `import com.vertos.encoder.VertosEncoder;`
 2. **Create the encoder.** `new VertosEncoder(0)` opens the encoder with CAN ID 0 on CAN bus 0. Make one `VertosEncoder` per encoder, once, as a field. Don't create it inside a periodic method.
-3. **Read the position.** `encoder.getAbsolutePositionRotations()` returns the position in rotations: within −0.5 to 0.5 at power-up, then continuous over any number of turns. No update call is needed, because the getters read new CAN frames themselves. The encoder sends a new position every 10 ms.
+3. **Read the position.** `encoder.getAbsolutePositionRotations()` returns the position in rotations, continuous over any number of turns. **Losing external +5 V doesn't lose it:** with the backup battery fitted, the encoder switches to battery mode and keeps counting turns. No update call is needed, because the getters read new CAN frames themselves. The encoder sends a new position every 10 ms.
 4. **Publish it.** `Telemetry.log(...)` publishes the value to NetworkTables under `/Telemetry/Encoder/Position (rot)`.
 
 {% hint style="info" %}
@@ -82,6 +82,18 @@ WPILib 2027 replaced `SmartDashboard` with `Telemetry.log`, which publishes unde
 
 **Result:** Elastic shows a live widget **Position (rot)** that follows the shaft, by 1.0 per turn.
 
+### Keeping the position
+
+**The position survives a loss of external +5 V.** With the backup battery fitted, the encoder switches to battery mode when +5 V goes away: the battery keeps its memory powered and it keeps counting turns, even while the shaft moves. When +5 V returns, the position carries on where it should be, whole turns included. For example, an encoder at 12.3 rotations that loses +5 V and is turned 2 rotations reads 14.3 rotations when +5 V returns.
+
+* **Reset:** after a reset (a crash, a brownout or a firmware update) the position carries on too, from the copy in the encoder's memory.
+* **Complete power loss:** with no +5 V and no battery, the memory is lost. The position then starts over between −0.5 and 0.5 rotations from the zero. The same happens on a new encoder and after a factory reset. The position is never stored in flash.
+* `zeroHere()` makes the position 0.
+
+{% hint style="warning" %}
+Keep the backup battery fitted and charged: it is what keeps the whole-turn count while +5 V is off. If the encoder may have lost all power, check the position before you rely on it, for example by homing. A mechanism that uses less than one turn can read `getSingleTurnRotations()` instead, which is right at every power-up.
+{% endhint %}
+
 {% hint style="info" %}
-**Position lost** is set every time the encoder powers up. The position is still published and still follows the shaft. The fault means the encoder can't vouch for the whole-turn count, because it doesn't know whether the shaft turned while it was off. See [Faults and LED colors](faults.md).
+**Position lost** is set every time the encoder restarts (a reset or a complete power loss), not when it only switches to battery mode. The position is still published and still follows the shaft. The fault means the encoder can't vouch for the whole-turn count. See [Faults and LED colors](faults.md).
 {% endhint %}

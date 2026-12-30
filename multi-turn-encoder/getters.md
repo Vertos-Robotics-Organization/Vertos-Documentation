@@ -10,7 +10,7 @@ All getters are on `VertosEncoder`.
 
 | Value | Rotations | Radians | Degrees |
 | --- | --- | --- | --- |
-| **Absolute position:** multi-turn, relative to the saved zero. Within ±0.5 rotation at power-up, then continuous over any number of turns. | `getAbsolutePositionRotations()` | `getAbsolutePositionRadians()` | `getAbsolutePositionDegrees()` |
+| **Absolute position:** multi-turn, relative to the saved zero, continuous over any number of turns. Losing external +5 V doesn't lose it: the encoder switches to battery mode and keeps counting. It starts within ±0.5 rotation only after a complete power loss (no +5 V and no battery), on a new encoder, or after a factory reset (see [Keeping the position](README.md#keeping-the-position)). | `getAbsolutePositionRotations()` | `getAbsolutePositionRadians()` | `getAbsolutePositionDegrees()` |
 | **Single-turn angle:** the position within one turn, 0 up to (but not including) one full turn. Zero offset and direction applied, so it reads 0 at the saved zero. | `getSingleTurnRotations()` (0 to 1) | `getSingleTurnRadians()` (0 to 2π) | `getSingleTurnDegrees()` (0 to 360) |
 | **Velocity** | `getVelocityRotationsPerSecond()` | `getVelocityRadiansPerSecond()` | `getVelocityDegreesPerSecond()` |
 
@@ -59,8 +59,8 @@ Commands never block. Each one returns a `Request`, which completes when the enc
 | --- | --- |
 | `clearStickyFaults()` | Accepts the current position, then clears the sticky faults. This clears **Position lost** too, when the encoder allows it. |
 | `acceptReference()` | Accepts the current position only (clears **Position lost**). |
-| `zeroHere()` | Saves the current angle as the zero: the position reads 0 here, now and after every power-up. |
-| `setZeroOffset(rotations)` | Saves a zero offset. Only the part within one turn matters. |
+| `zeroHere()` | Makes the current position 0 and saves it. Whole turns are dropped too. |
+| `setZeroOffset(rotations)` | Saves a zero offset. Only the part within one turn matters. A new offset drops the whole turns: the position starts over within ±0.5 rotation of the new zero. Sending the offset already in use keeps them. |
 | `setInverted(inverted)` | Saves the counting direction. |
 | `setCanId(newId)` | Changes the encoder's CAN ID (0 to 63). The library follows it to the new ID. |
 | `identify()` | Blinks the encoder's LED blue, to find it on the robot. |
