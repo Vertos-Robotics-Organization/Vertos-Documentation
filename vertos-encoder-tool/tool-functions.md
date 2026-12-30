@@ -84,6 +84,28 @@ The encoder refuses **Zero here** while its supply is low or it has no valid pos
 Robot code that sets the zero itself (`zeroHere()` or `setZeroOffset()`) replaces the zero set here.
 {% endhint %}
 
+## Factory reset
+
+<figure><img src="../.gitbook/assets/tool-factory-reset.png" alt="The Factory reset button under the Zero position box, with an arrow to it"><figcaption><p><strong>1</strong> Factory reset, under the <strong>Zero position</strong> box.</p></figcaption></figure>
+
+| Control | What it does |
+| --- | --- |
+| **Factory reset...** | Restores the open encoder's factory settings: **ID 0** and **zero offset 0**. The tool shows the encoder's ID and serial number and asks first. The encoder then restarts, and the tool opens it at ID 0. |
+
+After a factory reset the whole turns are gone: the position starts over within half a turn of the zero, and **Position lost** is on. Robot code that used the old ID needs ID 0, or give the encoder a new ID with **Change ID**.
+
+The tool won't reset an encoder when:
+
+* **Its serial number isn't known.** The reset names the encoder by its serial number. Click **Find encoders**, then try again.
+* **More than one encoder has its ID.** It isn't clear which one to reset. Disconnect all but one, then click **Find encoders**.
+* **Another encoder already has ID 0.** Two encoders would end up on ID 0. Give the other encoder a new ID first, or disconnect it.
+
+The encoder itself refuses while its supply is low.
+
+{% hint style="warning" %}
+Keep the shaft still while the encoder saves, and home the mechanism afterwards.
+{% endhint %}
+
 ## Status bar
 
 The bottom of the window shows the result of the last action on the left, and the bus traffic on the right.
