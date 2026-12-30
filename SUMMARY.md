@@ -23,3 +23,10 @@
 * [Java Quick Start](multi-turn-encoder/README.md)
 * [Getter Reference](multi-turn-encoder/getters.md)
 * [Faults and LED Colors](multi-turn-encoder/faults.md)
+
+## Vertos Encoder Tool
+
+* [Overview](vertos-encoder-tool/README.md)
+* [Connecting and Identifying an Encoder](vertos-encoder-tool/connecting-and-identifying.md)
+* [Setting the CAN ID](vertos-encoder-tool/setting-the-can-id.md)
+* [Tool Functions](vertos-encoder-tool/tool-functions.md)
