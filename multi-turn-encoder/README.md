@@ -41,6 +41,8 @@ https://vertos-robotics-organization.github.io/Vertos-Maven/VertosEncoder.json
 
 **Updating later:** run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 
+<figure><img src="../.gitbook/assets/check-for-updates-online.png" alt="The Vendor Libraries menu with Check for updates (online) highlighted"><figcaption><p>To update later, select <strong>Check for updates (online)</strong>.</p></figcaption></figure>
+
 ## 2. Quick start: reading the position in Elastic
 
 This example reads the encoder's multi-turn position with `getAbsolutePositionRotations()` and shows it in Elastic.
