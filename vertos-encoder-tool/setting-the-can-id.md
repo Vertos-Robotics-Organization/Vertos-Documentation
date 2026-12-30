@@ -6,7 +6,7 @@ Every encoder on a CAN bus needs its own ID, from **0 to 63**. New encoders ship
 
 **1. Connect and open the encoder.** See [Connecting and Identifying an Encoder](connecting-and-identifying.md). Click **Blink LED** to make sure it's the right one.
 
-**2. Enter the new ID.** Next to **CAN ID**, type the ID in **New ID**, or pick it with the arrows.
+**2. Enter the new ID.** In the **CAN ID** box, type the ID in **New ID**, or pick it with the arrows.
 
 **3. Click Change ID, then Yes.** Keep the shaft still while the encoder saves.
 
