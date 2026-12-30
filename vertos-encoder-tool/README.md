@@ -18,10 +18,14 @@ This section covers:
 
 ## Download
 
-Download the latest **`Vertos-Encoder-Tool.exe`** from the [Vertos-Maven releases](https://github.com/Vertos-Robotics-Organization/Vertos-Maven/releases). It's a single file: copy it anywhere and double-click it. There's nothing to install.
+**[Download Vertos-Encoder-Tool.exe](https://vertos-robotics-organization.github.io/Vertos-Maven/tools/Vertos-Encoder-Tool.exe)** (26 MB). It's a single file: copy it anywhere and double-click it. There's nothing to install.
 
 {% hint style="info" %}
 Windows may warn that the app is from an unknown publisher. Click **More info**, then **Run anyway**.
+{% endhint %}
+
+{% hint style="warning" %}
+This tool needs encoder firmware that takes commands on each encoder's own CAN ID. For encoders still on the firmware that shipped with VertosEncoder 0.2.1, use the older tool from the [encoder-tool-0.2.1 release](https://github.com/Vertos-Robotics-Organization/Vertos-Maven/releases/tag/encoder-tool-0.2.1).
 {% endhint %}
 
 ## What you need
