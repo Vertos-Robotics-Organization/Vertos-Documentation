@@ -26,17 +26,10 @@ Windows may warn that the app is from an unknown publisher. Click **More info**,
 
 ## What you need
 
-* **A way onto the encoders' CAN bus**, one of:
-  * **Your robot's SystemCore** (recommended). The encoders stay wired to the robot, and your computer reaches the SystemCore over the robot network or USB.
-  * **A PEAK PCAN-USB FD adapter**, with PEAK's driver installed.
-  * **Any CAN FD adapter on Linux** (SocketCAN), for example a candleLight FD.
+* **Your robot's SystemCore.** The encoders stay wired to the robot, and your computer reaches the SystemCore over the robot network or USB.
 
 {% hint style="warning" %}
-The encoders use **CAN FD** (1 Mbit/s arbitration, 8 Mbit/s data). Classic CAN adapters can't talk to them. On Windows, CANable and candleLight adapters don't work either, so use the SystemCore or a PEAK adapter.
+The encoders use **CAN FD** (1 Mbit/s arbitration, 8 Mbit/s data). Classic CAN adapters can't talk to them. On Windows, CANable and candleLight adapters don't work either, so use the SystemCore.
 {% endhint %}
 
-* **Power and termination.** The encoders need +5 V. A CAN bus needs a 120 Ω terminator at each end. On a robot the bus is already terminated. On a bench with just an adapter and one encoder, turn on the adapter's terminator and terminate the far end.
-
-{% hint style="info" %}
-To try the tool without hardware, start it with `--demo` added to the end of a shortcut's target. It shows two simulated encoders.
-{% endhint %}
+* **Power and termination.** The encoders need +5 V. A CAN bus needs a 120 Ω terminator at each end. On a robot the bus is already terminated.
