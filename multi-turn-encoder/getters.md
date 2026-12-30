@@ -10,7 +10,7 @@ All getters are on `VertosEncoder`.
 
 | Value | Rotations | Radians | Degrees |
 | --- | --- | --- | --- |
-| **Absolute position:** multi-turn, relative to the saved zero, continuous over any number of turns. Losing the external power source doesn't lose it: the encoder switches to battery mode and keeps counting. | `getAbsolutePositionRotations()` | `getAbsolutePositionRadians()` | `getAbsolutePositionDegrees()` |
+| **Absolute position:** multi-turn, relative to the saved zero, continuous over any number of turns. With the backup battery fitted, losing the external power source doesn't lose it: the encoder switches to battery mode and keeps counting. | `getAbsolutePositionRotations()` | `getAbsolutePositionRadians()` | `getAbsolutePositionDegrees()` |
 | **Single-turn angle:** the position within one turn, 0 up to (but not including) one full turn. Zero offset and direction applied, so it reads 0 at the saved zero. | `getSingleTurnRotations()` (0 to 1) | `getSingleTurnRadians()` (0 to 2π) | `getSingleTurnDegrees()` (0 to 360) |
 | **Velocity** | `getVelocityRotationsPerSecond()` | `getVelocityRadiansPerSecond()` | `getVelocityDegreesPerSecond()` |
 
