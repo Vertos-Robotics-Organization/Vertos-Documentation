@@ -24,10 +24,6 @@ This section covers:
 Windows may warn that the app is from an unknown publisher. Click **More info**, then **Run anyway**.
 {% endhint %}
 
-{% hint style="warning" %}
-This tool needs encoder firmware that takes commands on each encoder's own CAN ID. For encoders still on the firmware that shipped with VertosEncoder 0.2.1, use the older tool from the [encoder-tool-0.2.1 release](https://github.com/Vertos-Robotics-Organization/Vertos-Maven/releases/tag/encoder-tool-0.2.1).
-{% endhint %}
-
 ## What you need
 
 * **A way onto the encoders' CAN bus**, one of:
